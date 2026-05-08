@@ -1,0 +1,15 @@
+{
+  "name": "lunch-savior-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lunch Savior LIFF demo (static frontend) — Stitch-designed 5 screens + slot machine widget",
+  "scripts": {
+    "start": "http-server . -p ${PORT:-8080} --silent -c-1"
+  },
+  "dependencies": {
+    "http-server": "^14.1.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

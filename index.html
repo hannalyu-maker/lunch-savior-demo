@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed-variant": "#004f53",
+                        "surface-tint": "#0059c8",
+                        "on-error": "#ffffff",
+                        "primary-container": "#0064e0",
+                        "on-primary": "#ffffff",
+                        "secondary": "#00696e",
+                        "tertiary-container": "#d11d26",
+                        "surface-dim": "#d9dade",
+                        "outline": "#727786",
+                        "on-secondary-container": "#006c71",
+                        "secondary-fixed-dim": "#00dce5",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e8e8ec",
+                        "secondary-container": "#00f4fe",
+                        "primary-fixed": "#d9e2ff",
+                        "on-secondary-fixed": "#002021",
+                        "surface-container": "#ededf1",
+                        "inverse-surface": "#2f3034",
+                        "on-tertiary-fixed": "#410003",
+                        "primary": "#004db0",
+                        "on-background": "#1a1c1f",
+                        "on-primary-fixed-variant": "#004299",
+                        "primary-fixed-dim": "#afc6ff",
+                        "error-container": "#ffdad6",
+                        "tertiary-fixed": "#ffdad6",
+                        "on-surface-variant": "#424754",
+                        "on-tertiary-fixed-variant": "#930011",
+                        "background": "#f9f9fd",
+                        "on-primary-container": "#e6ebff",
+                        "surface-container-low": "#f3f3f7",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb3ad",
+                        "secondary-fixed": "#63f7ff",
+                        "on-primary-fixed": "#001944",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#e2e2e6",
+                        "inverse-primary": "#afc6ff",
+                        "surface": "#f9f9fd",
+                        "inverse-on-surface": "#f0f0f4",
+                        "on-tertiary": "#ffffff",
+                        "outline-variant": "#c2c6d6",
+                        "surface-container-highest": "#e2e2e6",
+                        "tertiary": "#a90015",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f9f9fd",
+                        "on-surface": "#1a1c1f",
+                        "on-tertiary-container": "#ffe7e4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "12px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "lg": "16px",
+                        "xl": "20px",
+                        "gutter": "16px",
+                        "margin-mobile": "12px",
+                        "xxl": "32px",
+                        "base": "4px",
+                        "margin-desktop": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "button-text": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "600"}],
+                        "headline-sm": ["20px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "button-text": ["15px", {"lineHeight": "20px", "fontWeight": "600"}],
+                        "body-sm": ["13px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "body-md": ["15px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["17px", {"lineHeight": "22px", "fontWeight": "400"}],
+                        "display-lg": ["32px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f9f9fd; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl border-b border-outline-variant dark:border-outline shadow-sm">
+<div class="flex justify-between items-center px-lg h-16 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-outline-variant bg-surface-container-high">
+<img alt="User profile photo" data-alt="A professional headshot of a person with a warm, friendly smile, set against a clean, softly blurred office background. The lighting is bright and natural, reflecting a modern, high-key light mode aesthetic. The composition is a close-up, emphasizing a clean and corporate modern visual style consistent with a high-end tech interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5BiyuQPEfxOE3YtvEzdkvgPNyA7yXS2YYvFOWELVji13yk1upTxVWdMhQt0ETnt1QvrsE1lveYvLg7I_jJhPNukty4rKtNn_36B9jVv6YiVeapKSHsw9SgeS2r0eB7S5T6vkrjkLWT2cSjMU-8vEqf0NCGc8rYWX27SCpIJmHPUELR2pZD-7CWKhvQHrWCgzvhI_inkUJu4oydCY0Ke6MM-sy6wiskTk2YDchTGrN6-kIYzJFrswJ347PWRPjGZhYNM7-f-qLIw"/>
+</div>
+<span class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">Lunch Savior</span>
+</div>
+<!-- Psychological Wallet -->
+<div class="flex items-center gap-sm bg-surface-container-low px-md py-xs rounded-full border border-outline-variant active:scale-95 transition-transform cursor-pointer">
+<span class="material-symbols-outlined text-primary" data-icon="account_balance_wallet">account_balance_wallet</span>
+<div class="flex flex-col">
+<span class="text-label-md font-label-md text-on-surface-variant">錢包</span>
+<span class="text-body-sm font-bold text-primary">$128.50</span>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-20 pb-28 px-md max-w-7xl mx-auto space-y-lg">
+<!-- Hero: Daily Spotlight AI Meal -->
+<section class="relative overflow-hidden rounded-xl bg-surface-container-lowest border border-outline-variant shadow-sm transition-all hover:shadow-md">
+<div class="flex flex-col md:flex-row">
+<div class="w-full md:w-1/2 aspect-[4/3] md:aspect-auto h-64 md:h-80 overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="A high-quality, professional food photograph of a vibrant Mediterranean salmon bowl. The dish features a perfectly seared salmon fillet atop a bed of quinoa, surrounded by colorful cherry tomatoes, sliced cucumbers, and bright green avocado slices. The lighting is soft and airy, emphasizing the fresh textures and vibrant colors in a clean, light-mode aesthetic. The background is a minimalist, light gray surface that keeps the focus entirely on the delicious, healthy meal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDizDxsIuujwfel8IdprFZGRVZz3oiWxLYimkUjlaQq1J8nl3FXx1yBcd7gS8RDVabfrxLAGbWVSs-zTFroM4cYnbjpUNWdT3T7Jk9jkgk3qfXpz9YrpiUki882a4F5MUQAHr84mNJQjQlzNTFzOAkZv8s0O8rhT5qgBnKwaQJDKaCtNX_ZsWr-AoFv57-11eEeldg5TzafpO7z5JkbRpWpXmGZ8BW-Qma3qBTeadkFW7AIZW_zA4nqRj3TwFate4ibWMOD991TVw"/>
+<div class="absolute top-md left-md bg-primary text-on-primary px-md py-xs rounded-full flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]" data-icon="bolt" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="text-label-md font-label-md">今日精選</span>
+</div>
+</div>
+<div class="p-lg flex flex-col justify-center gap-md md:w-1/2">
+<div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface mb-xs">鮮橙大西洋鮭魚餐盒</h2>
+<p class="text-body-md text-on-surface-variant">您的 AI 根據其高蛋白質和低升糖指數特別推薦。非常適合充滿活力的下午。</p>
+</div>
+<!-- Flavor Tags -->
+<div class="flex flex-wrap gap-xs">
+<span class="bg-secondary-container text-on-secondary-container px-sm py-xs rounded-lg text-label-md font-label-md">#柑橘風味</span>
+<span class="bg-surface-container-high text-on-surface-variant px-sm py-xs rounded-lg text-label-md font-label-md">#高蛋白</span>
+<span class="bg-surface-container-high text-on-surface-variant px-sm py-xs rounded-lg text-label-md font-label-md">#無麩質</span>
+</div>
+<a href="details.html" class="w-full md:w-max px-xl py-md bg-primary text-on-primary rounded-full font-button-text text-button-text active:scale-95 transition-transform flex items-center justify-center gap-sm no-underline">立即點餐<span class="material-symbols-outlined">arrow_forward</span></a>
+</div>
+</div>
+</section>
+<!-- 6-Choice Zone -->
+<section class="space-y-md">
+<div class="flex justify-between items-end px-xs">
+<div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">6 選 1 專區</h3>
+<p class="text-body-sm text-on-surface-variant">根據您的歷史記錄和喜好精心策劃</p>
+</div>
+<button class="text-primary font-button-text text-button-text hover:underline">查看全部</button>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-md">
+<!-- Restaurant Card 1 -->
+<div onclick="location.href='details.html'" class="group bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden hover:shadow-lg transition-all cursor-pointer">
+<div class="aspect-[16/9] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform" data-alt="A sleek, modern restaurant interior with minimalist wooden tables and soft ambient lighting. Large windows let in bright, natural light, creating a professional yet inviting atmosphere. The color palette is composed of soft neutrals and warm wood tones, fitting a contemporary corporate modern style. The focus is on the clean lines and spacious layout of the dining area." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBV-xjtlzZhZNbZ7DEkw5H7ouzuZj0hOGFqTnFLK-jsaXjhQHoxP-3rwcgEl6W4ziytlv9fSB7t8Z7fJDy31rXxJEiopZRP-Im7KMuaGwPVzoBm2PUblqd0VYOAxFNoBlltXbGmAdGgpvPJwGi9v9FgrMpemGVWKezVPN-HORRWxfQ2qE3XpkNxtDI9U-U_8TpBG-OBTLIY1XGyh15OJWnnK2m126WfUccFEqPUMexCn51oimcdRv4QzsWdrJfWGcwSfgl4CvGYVw"/>
+</div>
+<div class="p-md space-y-xs">
+<h4 class="font-bold text-body-lg truncate">Bistro Lumière</h4>
+<div class="flex items-center justify-between text-body-sm text-on-surface-variant">
+<span class="flex items-center gap-xs"><span class="material-symbols-outlined text-[14px]">shopping_bag</span> 42 份預訂</span>
+<span class="flex items-center gap-xs"><span class="material-symbols-outlined text-[14px]">distance</span> 0.8km</span>
+</div>
+</div>
+</div>
+<!-- Restaurant Card 2 -->
+<div onclick="location.href='details.html'" class="group bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden hover:shadow-lg transition-all cursor-pointer">
+<div class="aspect-[16/9] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform" data-alt="A high-end burger assembly showing a thick, juicy beef patty, melted cheddar cheese, crisp lettuce, and artisanal brioche bun. The lighting is professional and warm, highlighting the textures of the fresh ingredients. The image is set against a clean, bright background, maintaining a sophisticated food-photography aesthetic that appeals to a corporate audience looking for quality lunch options." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrPMpbTr284tL4UlwQXkJqLxgHUaGohmkHkJcew82e4ViPKH9vC2WpKv3DuU7IDSd0uXPBggrG1dk-9kDP1m3xtLTXtQpRaWX4mWaSOUzFWh97vIJEhAaDT8be2S_dw1xq3G2BpM5Tcm_K8eG87t-QW847ANduGuXqL3Q6tbypCDtCnwAZLZ7WvhXj4NmLciC3RcP5hyFYzoZ9jjiwmBfDpw-czgTron-DKc5w525Tl6rr4k6ILiiP0SGRK5c0Vh2oPdY-9WByjg"/>
+</div>
+<div class="p-md space-y-xs">
+<h4 class="font-bold text-body-lg truncate">Prime Stack</h4>
+<div class="flex items-center justify-between text-body-sm text-on-surface-variant">
+<span class="flex items-center gap-xs"><span class="material-symbols-outlined text-[14px]">shopping_bag</span> 128 份預訂</span>
+<span class="flex items-center gap-xs"><span class="material-symbols-outlined text-[14px]">distance</span> 1.2km</span>
+</div>
+</div>
+</div>
+<!-- Restaurant Card 3 -->
+<div onclick="location.href='details.html'" class="group bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden hover:shadow-lg transition-all cursor-pointer">
+<div class="aspect-[16/9] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform" data-alt="An exquisite arrangement of fresh sushi and sashimi on a minimalist black slate platter. The vibrant colors of the salmon, tuna, and avocado stand out against the dark surface. Soft, high-key lighting illuminates the scene, giving it a fresh and premium look. The composition is balanced and clean, reflecting the precision and quality of a high-end Japanese dining experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaljqTqU9AJ0bzcIwfh06d8x-uCNgApFA4r7rj37Hsn4kknTNg3RZE3wSiFVtRswDyyuiu8aMOyAnoLX8BXuGbfHTyUyjk30R7y9lDwR7TpS5_K7qxNl79QizE_Hr0aN8J5vMvaamIjkj1-BgH8_ZYVBK1Lp1b11VpSWTtZ2yy0-1x8Nzn22bZzcICX7D3cSG15YWSE-bld6zfxQiw2TEvS8_gkf251RmbuRjSgtlqlW6Oo5mSkKAcAYeoqDxBJFDwbiBL2OJHBg"/>
+</div>
+<div class="p-md space-y-xs">
+<h4 class="font-bold text-body-lg truncate">Orizuru Sushi</h4>
+<div class="flex items-center justify-between text-body-sm text-on-surface-variant">
+<span class="flex items-center gap-xs"><span class="material-symbols-outlined text-[14px]">shopping_bag</span> 89 份預訂</span>
+<span class="flex items-center gap-xs"><span class="material-symbols-outlined text-[14px]">distance</span> 0.5km</span>
+</div>
+</div>
+</div>
+<!-- Restaurant Card 4 -->
+<div onclick="location.href='details.html'" class="group bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden hover:shadow-lg transition-all cursor-pointer">
+<div class="aspect-[16/9] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform" data-alt="A gourmet wood-fired pizza with fresh buffalo mozzarella, vibrant basil leaves, and a rich tomato sauce base. The crust is perfectly charred and artisanal. The photograph uses a bright, high-contrast style that emphasizes the freshness and high-quality ingredients. The background is a simple, rustic-modern setting with clean white marble textures." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBM_DDSHOGP_z-bBWYEpkZtSE2ObUbj_PjM8PuVtSY_3LQBPVCQroeHn3Te_DAd9FXOa60oI1dcuM7d766w7Wxpwj3gfizabR9jJYIvnBTgYFLeDbj_DORR0Rlx7LSeNAL_26gaEWvs4QsHsPnYzuxj2pZoCxZNC4eLvjJryITAHuoQDeGuqOxrKpCqh250uc8Q7xG6fqDpIFqMqo7IE_p3vJEbWOl-Ou4H_CQYviEna2426FtuTucZZ0k1t4cMwpLEd1NCKQzjCg"/>
+</div>
+<div class="p-md space-y-xs">
+<h4 class="font-bold text-body-lg truncate">Margherita Lab</h4>
+<div class="flex items-center justify-between text-body-sm text-on-surface-variant">
+<span class="flex items-center gap-xs"><span class="material-symbols-outlined text-[14px]">shopping_bag</span> 210 份預訂</span>
+<span class="flex items-center gap-xs"><span class="material-symbols-outlined text-[14px]">distance</span> 2.1km</span>
+</div>
+</div>
+</div>
+<!-- Restaurant Card 5 -->
+<div onclick="location.href='details.html'" class="group bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden hover:shadow-lg transition-all cursor-pointer">
+<div class="aspect-[16/9] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform" data-alt="A lush and diverse garden salad bowl filled with mixed greens, radishes, chickpeas, and a light tahini dressing. The image is captured in a bright, natural light-filled setting, suggesting health and vitality. The visual style is crisp and modern, with a focus on organic textures and a vibrant green color palette, perfect for a high-energy corporate lunch brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHMYXA9I9tGOpN053nOhMxkZ27STxdbeumbT9q2I0JsJ-ah_5phdAEnBSDaZHU7czZq5gxK_ZZXpleR9Qeu8pVpX-EX0srB2XmMC0RivutiNbkx1GppW9LDRqB51JgVOeNOnMNdppcfVblDmYXepln1Ci0c2QQBYzpfk3SyMU8VMShzTf8YKAsTICpRXgOFuRp72gbjOMeACeH8gs3e6WszqPgfftS4qpbrTl7w4CoOiTCbT4bHzKFFq9s9gDJs8Ex7AGSdoSRwg"/>
+</div>
+<div class="p-md space-y-xs">
+<h4 class="font-bold text-body-lg truncate">The Green Hub</h4>
+<div class="flex items-center justify-between text-body-sm text-on-surface-variant">
+<span class="flex items-center gap-xs"><span class="material-symbols-outlined text-[14px]">shopping_bag</span> 56 份預訂</span>
+<span class="flex items-center gap-xs"><span class="material-symbols-outlined text-[14px]">distance</span> 0.3km</span>
+</div>
+</div>
+</div>
+<!-- Restaurant Card 6 -->
+<div onclick="location.href='details.html'" class="group bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden hover:shadow-lg transition-all cursor-pointer">
+<div class="aspect-[16/9] overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform" data-alt="A warm and comforting bowl of creamy roasted tomato basil soup served with a side of toasted sourdough bread. The steam rises gently from the bowl, captured against a clean, light-colored wooden background. The mood is cozy yet professional, with a clean aesthetic that emphasizes the quality and handcrafted nature of the meal." src="https://lh3.googleusercontent.com/aida-public/AB6AXuArjx2--x2VJju1nBF3lfeSXWgRJ9nEFjwhLyIJnkUmVrZAJ7nAykgVr4Q_KjQOKf1h5NLr2d-QSkWVk5JQRfa34YYbIyvrvs_qM3TYFM-q2lutuDsnBl2WDEn9txrJByvtutY_dg-kdl6aTDIfMld_stpde76PkHqo18p3utxOFP2ehxlzsXtKN1IXeRg8qjBYPgSUHyEIeYqnyWSrkwt4w-uzXz8gPlvsXM4nRcBvR3zib73h_627ivHrWcEMoZ_JVqwMi7jW9w"/>
+</div>
+<div class="p-md space-y-xs">
+<h4 class="font-bold text-body-lg truncate">Soulful Soup Co.</h4>
+<div class="flex items-center justify-between text-body-sm text-on-surface-variant">
+<span class="flex items-center gap-xs"><span class="material-symbols-outlined text-[14px]">shopping_bag</span> 74 份預訂</span>
+<span class="flex items-center gap-xs"><span class="material-symbols-outlined text-[14px]">distance</span> 1.5km</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- FAB: Decide for Me (slot machine trigger) -->
+<div class="fixed bottom-24 right-lg z-40">
+<button onclick="openSlot()" class="bg-primary-container text-on-primary-container px-lg py-md rounded-full shadow-lg flex items-center gap-sm active:scale-90 transition-all duration-200 border border-primary/20 hover:brightness-110"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">auto_awesome</span><span class="font-button-text text-button-text">替我決定</span></button>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface/80 dark:bg-surface-dim/80 backdrop-blur-xl border-t border-outline-variant dark:border-outline shadow-[0_-4px_12px_rgba(0,0,0,0.08)] rounded-t-xl">
+<div class="flex justify-around items-center h-20 w-full px-md pb-safe">
+<!-- Home (Active) -->
+<a class="flex flex-col items-center justify-center text-primary dark:text-primary-fixed-dim font-bold transition-all duration-200 active:scale-90" href="index.html">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-label-md font-label-md">首頁</span>
+</a>
+<!-- Plan -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest rounded-lg p-2 transition-all duration-200 active:scale-90" href="subscription.html">
+<span class="material-symbols-outlined mb-1">calendar_today</span>
+<span class="text-label-md font-label-md">方案</span>
+</a>
+<!-- Profile -->
+<a onclick="event.preventDefault();alert('個人資料頁尚未實作（demo 範圍外）');" class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-highest rounded-lg p-2 transition-all duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+<span class="text-label-md font-label-md">個人</span>
+</a>
+</div>
+</nav>
+
+<!-- ===== Slot Machine Modal ===== -->
+<div id="slot-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-md" onclick="if(event.target===this)closeSlot()">
+  <div class="bg-surface-container-lowest rounded-2xl shadow-2xl w-full max-w-md overflow-hidden border border-outline-variant">
+    <!-- Header -->
+    <div class="px-lg py-md flex items-center justify-between border-b border-outline-variant bg-gradient-to-r from-primary to-primary-container text-on-primary">
+      <div class="flex items-center gap-sm">
+        <span class="text-2xl">🎰</span>
+        <div>
+          <h3 class="font-headline-sm text-headline-sm">吃餃子老虎機</h3>
+          <p class="text-label-md opacity-90">不知道吃什麼？讓命運決定</p>
+        </div>
+      </div>
+      <button onclick="closeSlot()" class="p-xs rounded-full hover:bg-white/20 active:scale-90 transition-all">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+
+    <!-- Reel viewport -->
+    <div class="relative px-lg py-xl bg-gradient-to-b from-surface-container-low to-surface-container">
+      <div class="relative h-[240px] overflow-hidden rounded-xl border-2 border-outline-variant bg-surface-container-lowest">
+        <!-- Center highlight band -->
+        <div class="pointer-events-none absolute inset-x-0 top-[80px] h-[80px] z-10 border-y-4 border-primary bg-primary/5"></div>
+        <!-- Top fade -->
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-[80px] z-10 bg-gradient-to-b from-surface-container-lowest to-transparent"></div>
+        <!-- Bottom fade -->
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-[80px] z-10 bg-gradient-to-t from-surface-container-lowest to-transparent"></div>
+        <!-- Reel strip -->
+        <div id="slot-reel" class="absolute inset-x-0 top-0 will-change-transform" style="transform: translateY(0);">
+          <!-- Items injected by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Result + Action area -->
+    <div class="px-lg pb-lg space-y-md">
+      <div id="slot-result" class="hidden text-center bg-primary-container/30 border border-primary/30 rounded-xl p-md">
+        <p class="text-label-md text-on-surface-variant">今日命運</p>
+        <p id="slot-result-name" class="font-headline-md text-headline-md text-primary mt-xs">—</p>
+      </div>
+      <div class="flex gap-sm">
+        <button id="slot-spin-btn" onclick="spinSlot()" class="flex-1 py-md rounded-full bg-primary text-on-primary font-button-text text-button-text shadow-md active:scale-95 hover:brightness-110 transition-all flex items-center justify-center gap-sm">
+          <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">casino</span>
+          <span id="slot-spin-label">拉霸！</span>
+        </button>
+        <a id="slot-go-btn" href="details.html" class="hidden flex-1 py-md rounded-full bg-secondary text-on-secondary font-button-text text-button-text shadow-md active:scale-95 hover:brightness-110 transition-all items-center justify-center gap-sm no-underline">
+          <span class="material-symbols-outlined">restaurant</span>
+          就吃這個
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Restaurants from the 6-pick zone
+const RESTAURANTS = [
+  { name: 'Bistro Lumière',  cuisine: '法式', emoji: '🥖' },
+  { name: 'Prime Stack',     cuisine: '美式漢堡', emoji: '🍔' },
+  { name: 'Orizuru Sushi',   cuisine: '日式',  emoji: '🍣' },
+  { name: 'Margherita Lab',  cuisine: '義式披薩', emoji: '🍕' },
+  { name: 'The Green Hub',   cuisine: '健康沙拉', emoji: '🥗' },
+  { name: 'Soulful Soup Co.', cuisine: '湯品',   emoji: '🍲' }
+];
+
+const ITEM_H = 80;          // px per reel item
+const VIEWPORT_H = 240;     // 3 items visible
+const CYCLES = 8;           // how many full passes before settling
+let isSpinning = false;
+
+function buildReel() {
+  const reel = document.getElementById('slot-reel');
+  // Build CYCLES copies of the list, plus one extra so we can slide into the chosen result
+  let html = '';
+  for (let c = 0; c < CYCLES + 1; c++) {
+    RESTAURANTS.forEach((r, i) => {
+      html += `
+        <div class="flex items-center gap-md px-lg" style="height:${ITEM_H}px">
+          <div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center text-2xl">${r.emoji}</div>
+          <div class="flex-1 min-w-0">
+            <div class="font-headline-sm text-headline-sm truncate">${r.name}</div>
+            <div class="text-label-md text-on-surface-variant">${r.cuisine}</div>
+          </div>
+        </div>`;
+    });
+  }
+  reel.innerHTML = html;
+  reel.style.transition = 'none';
+  reel.style.transform = 'translateY(0)';
+}
+
+function openSlot() {
+  buildReel();
+  const m = document.getElementById('slot-modal');
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+  document.getElementById('slot-result').classList.add('hidden');
+  document.getElementById('slot-go-btn').classList.add('hidden');
+  document.getElementById('slot-go-btn').classList.remove('flex');
+  document.getElementById('slot-spin-label').textContent = '拉霸！';
+}
+
+function closeSlot() {
+  const m = document.getElementById('slot-modal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+}
+
+function spinSlot() {
+  if (isSpinning) return;
+  isSpinning = true;
+  const reel = document.getElementById('slot-reel');
+  const btn = document.getElementById('slot-spin-btn');
+  const goBtn = document.getElementById('slot-go-btn');
+  const resBox = document.getElementById('slot-result');
+  const resName = document.getElementById('slot-result-name');
+
+  btn.disabled = true;
+  btn.classList.add('opacity-50');
+  document.getElementById('slot-spin-label').textContent = '轉動中…';
+  resBox.classList.add('hidden');
+  goBtn.classList.add('hidden');
+  goBtn.classList.remove('flex');
+
+  // Reset to top
+  reel.style.transition = 'none';
+  reel.style.transform = 'translateY(0)';
+  // Force reflow so the next transition kicks in
+  reel.offsetHeight;
+
+  const chosenIdx = Math.floor(Math.random() * RESTAURANTS.length);
+  // Land at restaurant index `chosenIdx` in the last cycle.
+  // The reel item index in the strip is: CYCLES*6 + chosenIdx.
+  // To put it in the center band (top:80px), we need translateY = -(itemIdx * ITEM_H) + 80px.
+  const itemIdx = CYCLES * RESTAURANTS.length + chosenIdx;
+  const targetY = -(itemIdx * ITEM_H) + (VIEWPORT_H / 2 - ITEM_H / 2);
+
+  // Trigger animation
+  requestAnimationFrame(() => {
+    reel.style.transition = 'transform 3.2s cubic-bezier(0.17, 0.67, 0.13, 1)';
+    reel.style.transform = `translateY(${targetY}px)`;
+  });
+
+  setTimeout(() => {
+    const winner = RESTAURANTS[chosenIdx];
+    resName.textContent = `${winner.emoji} ${winner.name}`;
+    resBox.classList.remove('hidden');
+    goBtn.classList.remove('hidden');
+    goBtn.classList.add('flex');
+    btn.disabled = false;
+    btn.classList.remove('opacity-50');
+    document.getElementById('slot-spin-label').textContent = '再轉一次';
+    isSpinning = false;
+  }, 3300);
+}
+</script>
+</body></html>
